@@ -189,3 +189,26 @@ only this superuser group is authorized.
       https://localhost:8443/apis/wardle.example.com/v1alpha1/namespaces/default/flunders
    ```
 
+## Running it out of Kubernetes Cluster
+
+```shell
+make 
+make install
+make run
+```
+
+```shell
+$ k get apiservices.apiregistration.k8s.io | grep example
+v1alpha1.wardle.example.com       default/sample-apiserver   True        16h
+
+$ k api-resources  | grep example
+fischers                                         wardle.example.com/v1alpha1       false        Fischer
+flunders                                         wardle.example.com/v1alpha1       true         Flunder
+
+$ k apply -f ./artifacts/flunders/01-flunder.yaml
+
+$ k get flunders.wardle.example.com
+Warning: wardle.example.com/v1alpha1 Flunder is deprecated in v1.3+, unavailable in v1.10+
+NAME               CREATED AT
+my-first-flunder   2025-08-04T09:34:42Z
+```
