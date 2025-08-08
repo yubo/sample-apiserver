@@ -41,6 +41,10 @@ help: ## Display this help.
 install: $(TARGETS) ## Deploy the sample-apiserver.
 	kubectl apply -f artifacts/local.yaml 
 
+.PHONY: uninstall
+uninstall: $(TARGETS) ## uninstall the sample-apiserver
+	kubectl delete -f artifacts/local.yaml 
+
 
 .PHONY: run
 run: $(TARGETS) ## Run the sample-apiserver.
