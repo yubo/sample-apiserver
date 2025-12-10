@@ -45,7 +45,6 @@ install: $(TARGETS) ## Deploy the sample-apiserver.
 uninstall: $(TARGETS) ## uninstall the sample-apiserver
 	kubectl delete -f artifacts/local.yaml 
 
-
 .PHONY: run
 run: $(TARGETS) ## Run the sample-apiserver.
 	./bin/sample-apiserver --secure-port 8443 --etcd-servers http://127.0.0.1:2379 --v=7 \
